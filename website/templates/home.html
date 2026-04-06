@@ -1,0 +1,264 @@
+<head>
+  {% extends "base.html" %}
+  {% block title %}Home{% endblock %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  {% block content %}
+    <style>
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: auto;
+      }
+
+      body {
+        margin: 0;
+        display: flex;
+        justify-content: center;
+      }
+
+      .hero-image-wrapper {
+        position: relative;
+        height: 800px;
+        width: 100%;
+        overflow: hidden;
+        margin: 0;
+        padding: 0;
+        background-color: black;
+        
+      }
+
+      .heroimg {
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+        object-fit: cover;
+        display: block;
+        -webkit-mask-image: linear-gradient(to left, black 0%, black 65%, transparent 100%);
+        mask-image: linear-gradient(to left, black 0%, black 65%, transparent 100%);
+        -webkit-mask-size: 100% 100%;
+        mask-size: 100% 100%;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        
+      }
+
+      .hero-overlay-gradient {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to left, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.75) 100%);
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        padding-left: 2%;
+      }
+
+      .hero-text {
+        color: white;
+        text-align: left;
+        z-index: 2;
+        max-width: 45%;
+        padding: 1rem;
+        padding-top: 50px;
+      }
+
+      @media (max-width: 768px) {
+        .hero-text {
+          max-width: 80%;
+          text-align: center;
+          padding-top: 20px;
+        }
+        .hero-overlay-gradient {
+          justify-content: center;
+          padding: 1rem;
+        }
+      }
+
+      .hero-text h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        font-weight: 800;
+      }
+
+      .hero-text p {
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+        line-height: 1.5;
+      }
+
+      .hero-text a {
+        padding: 0.6rem 1.2rem;
+        background-color: #bc1823;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
+        display: inline-block;
+      }
+
+      .explore {
+        text-align: center;
+        margin-top: 0.5rem;
+        font-size: 1.5rem;
+        font-weight: 600;
+      }
+
+    
+      .square {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); /* 3 columns */
+      gap: 30px;
+      padding: 70px;
+    }
+
+    .item {
+      background-color: #f0f0f0;
+      overflow: hidden;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      max-width: 400px;
+      margin: auto;
+    }
+
+    .item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .bannerimg {
+      width:100%;
+    }
+
+    .horizontal-scroll-container {
+      display: block;
+      margin: 0 auto;
+    }
+    
+  .footer-bar {
+    margin-top: 100px;
+    background-color: #bb1e29;
+    color: white;
+    padding: 3rem 5vw 2rem 5vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    min-height: 250px;
+    position: relative;
+  }
+
+  .footer-left button {
+    background-color: #e0e0e0;
+    color: black;
+    border: none;
+    padding: 0.9rem 1.4rem;
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-bottom: 0.5rem;
+    margin-left: 1vw;
+  }
+
+  .footer-left button:hover {
+    background-color: #d5d5d5;
+  }
+
+  .footer-right-centered {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  @media (max-width: 768px) {
+    .footer-bar {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .footer-right-centered {
+      margin-top: 1rem;
+    }
+  }
+
+  .footer-right-centered h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+  }
+
+  .footer-right-centered p {
+    font-size: 1rem;
+    margin: 0.3rem 0;
+  }
+
+  .footer-right-centered i {
+    margin-right: 6px;
+  }
+    
+
+</style>
+
+    <div class="horizontal-scroll-container">
+      <!-- HERO IMAGE SECTION -->
+      <div class="hero-image-wrapper">
+        <img src="{{ url_for('static', filename='images/hero.png') }}" class="heroimg" />
+        <div class="hero-overlay-gradient">
+          <div class="hero-text">
+            <h1>One button. One <br> thousand can be helped. </h1>
+            <p>Every story is a spark that fuels real change. One button connects individual struggles to trusted <br> organizations, driving support not just for one person but for entire communities facing similar challenges. Together, a single action becomes a movement that transforms lives.</p>
+            <a href="/donate">REGISTER FOR SUMMER 2026</a>
+          </div>
+        </div>
+      </div>
+      <div class="dividedbycause">
+        <p>
+          <span style="color: black;">With partnerships across California <br> Focused on the fight,</span>
+          <span style="color: red;">divided by the cause</span>
+        </p>
+      </div>
+
+<style>
+  
+  </style>
+
+      <div class="footer-bar">
+        <div class="footer-left" style="align-self: flex-end;">
+        </div>
+
+        <div class="footer-right-centered">
+          <h3 style="font-size: 1.5rem; font-weight: 600;">Interested in FREE lessons for your child?</h3>
+          <p style="font-size: 1.1rem;">Contact us at:</p>
+          <p style="font-size: 1.1rem;">futurespeakersinfo@gmail.com</p>
+          <p style="font-size: 1.1rem;">
+            <a href="https://www.instagram.com/pulseforjustice_official/" target="_blank" style="color: white; text-decoration: none;">
+              <i class="fa fa-instagram" style="font-size: 1.3rem; position: relative; top: 2px; left: 4px;"></i> @futurespeakersinitiative
+          <p style="font-size: 1.1rem;"><br>The Future Speakers Initiative is a registered 501(c)(3) organization.</p>
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  
+</style>
+
+  {% endblock %}
+</body>
+</html>
